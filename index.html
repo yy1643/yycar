@@ -1,0 +1,137 @@
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>联系车主</title>
+
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #dbe4ff 0%, #f8f9ff 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+    overflow: hidden;
+  }
+
+  .glow {
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle, rgba(255,255,255,0.85), rgba(255,255,255,0));
+    filter: blur(110px);
+    animation: floatGlow 12s ease-in-out infinite alternate;
+  }
+
+  @keyframes floatGlow {
+    0% { transform: translate(-100px, -100px) scale(1); }
+    100% { transform: translate(60px, 50px) scale(1.2); }
+  }
+
+  .card {
+    position: relative;
+    width: 300px;
+    padding: 28px;
+    border-radius: 24px;
+    backdrop-filter: blur(22px);
+    background: rgba(255, 255, 255, 0.38);
+    box-shadow: 0 16px 36px rgba(0,0,0,0.1);
+    text-align: center;
+    animation: fadeUp 0.9s cubic-bezier(0.23, 0.8, 0.32, 1.2);
+  }
+
+  @keyframes fadeUp {
+    0% { opacity: 0; transform: translateY(40px) scale(0.95); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  h2 {
+    font-size: 22px;
+    font-weight: 600;
+    margin: 0 0 16px;
+    color: #1a1a1a;
+  }
+
+  .phone {
+    font-size: 30px;
+    font-weight: 700;
+    color: #111;
+    letter-spacing: 1px;
+    margin: 16px 0 24px;
+    animation: floatNum 3s ease-in-out infinite;
+  }
+
+  @keyframes floatNum {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+    100% { transform: translateY(0); }
+  }
+
+  /* 按钮统一样式 */
+  .btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 17px;
+    border: none;
+    border-radius: 12px;
+    margin-top: 12px;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+    display: block;           /* 关键：强制两个按钮都占满整行 */
+    box-sizing: border-box;   /* 关键：让宽度计算一致 */
+    text-align: center;       /* 修正 a 标签的文字居中 */
+  }
+
+  .copy-btn {
+    background: rgba(0, 122, 255, 0.9);
+    color: white;
+    box-shadow: 0 6px 18px rgba(0,122,255,0.3);
+  }
+
+  .call-btn {
+    background: rgba(52, 199, 89, 0.9);
+    color: white;
+    box-shadow: 0 6px 18px rgba(52,199,89,0.3);
+    text-decoration: none;   /* 去掉 a 的默认下划线 */
+  }
+
+  .btn:active {
+    transform: scale(0.94);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+  }
+
+  @media screen and (max-height: 700px) {
+    .card { transform: scale(0.92); }
+  }
+
+</style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+
+<div class="card">
+  <h2>联系车主</h2>
+
+  <div class="phone" id="phone">17774548253</div>
+
+  <button class="btn copy-btn" onclick="copyPhone()">复制手机号</button>
+
+  <a href="tel:17774548253" class="btn call-btn">一键呼叫车主</a>
+</div>
+
+<script>
+  function copyPhone() {
+    const phone = "17774548253";
+    navigator.clipboard.writeText(phone).then(() => {
+      alert("已复制手机号！");
+    });
+  }
+</script>
+
+</body>
+</html>
